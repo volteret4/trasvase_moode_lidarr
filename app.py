@@ -698,7 +698,7 @@ def api_album_cover():
     # 2) Last.fm
     if artist and album and LASTFM_API_KEY:
         try:
-            resp = requests.get("https://ws.audioscrobbler.com/2.0/", params={
+            resp = requests.get(os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/"), params={
                 "method": "album.getinfo", "artist": artist, "album": album,
                 "api_key": LASTFM_API_KEY, "format": "json",
             }, timeout=6)
