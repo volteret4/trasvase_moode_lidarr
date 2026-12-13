@@ -183,6 +183,8 @@ def folder_fallback(album_path, collection_root):
 def mb_enrich(artist_name, album_title):
     try:
         import musicbrainzngs
+        musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+        musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone mb_proxy
         result   = musicbrainzngs.search_releases(artist=artist_name, release=album_title, limit=1)
         releases = result.get("release-list", [])
         if not releases:
@@ -299,6 +301,8 @@ def main():
     if args.musicbrainz:
         try:
             import musicbrainzngs
+            musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+            musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone mb_proxy
             musicbrainzngs.set_useragent("TrasvaseCollectionManager", "1.0", "admin@localhost")
         except ImportError:
             print("Warning: musicbrainzngs not installed. Skipping MusicBrainz lookup.")
