@@ -4,6 +4,8 @@ Parte de [tumtumpa](https://github.com/volteret4/tumtumpa-web). Compara dos cole
 música (por ejemplo, la principal y la carpeta de descargas) y copia a la principal los discos
 que le faltan, con filtros por artista, género o sello.
 
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/trasvase_moode_lidarr/)
+
 [Demo con datos reales](https://volteret4.github.io/tumtumpa-web/demo/trasvase/)
 
 - **`/`**: discos de la colección 2 que faltan en la 1; seleccionar y copiar a una carpeta temporal.
@@ -11,7 +13,7 @@ que le faltan, con filtros por artista, género o sello.
 
 ## Instalación
 
-Con el instalador de tumtumpa (módulo `trasvase`). Las dos colecciones y la carpeta temporal
+Con el instalador de tumtumpa (módulo `trasvase`) o con Docker Compose (más abajo). Las dos colecciones y la carpeta temporal
 se montan como volúmenes en `/mnt/music/coleccion1`, `/mnt/music/coleccion2` y `/mnt/music/temp`
 (ver `config.py`). El resto de opciones, en `.env` (ver `.env.example`).
 
@@ -23,10 +25,10 @@ python scan.py
 python app.py
 ```
 
-## Instalación con Docker Compose
+### Con Docker Compose
 
 ```bash
-cp .env.example .env
+git clone https://github.com/volteret4/trasvase_moode_lidarr.git && cd trasvase_moode_lidarr && cp .env.example .env
 ```
 
 Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
@@ -35,7 +37,19 @@ Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
 docker compose up -d --build
 ```
 
+Se abre en <http://localhost:5020>.
+
 Los datos que genera (bases, cachés) se quedan en esta misma carpeta, fuera de git.
+
+## Uso
+
+Primero escanea las dos colecciones (después se hace solo cada noche):
+
+```bash
+docker compose exec trasvase python3 scan.py
+```
+
+En la web, filtra los discos que faltan, márcalos y cópialos a la carpeta temporal. En `/temp` revisas los duplicados y avisas a Airsonic o Navidrome.
 
 ## Actualizaciones automáticas
 
